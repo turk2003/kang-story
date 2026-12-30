@@ -25,7 +25,9 @@ def recorded(sid):   # ประโยคที่ยังไม่ได้อ
     m = json.load(open(f'{R}/voice-src/{sid}.json')); cuts = {}; files = {}
     for f, rows in m['cuts'].items():
         files[f] = f'{R}/voice-src/{f}.mp3'
-        for r in rows[1:]: cuts[(r[3] if len(r) > 3 else rows[0]) + '|' + r[0]] = [f, max(0, r[1] - .05), r[2] + .12]
+        for r in rows[1:]:   # เผื่อหัวท้าย แต่ไม่ล้ำไปโดนประโยคข้างเคียง
+            before = max([q[2] for q in rows[1:] if q[2] <= r[1]], default=0); after = min([q[1] for q in rows[1:] if q[1] >= r[2]], default=1e9)
+            cuts[(r[3] if len(r) > 3 else rows[0]) + '|' + r[0]] = [f, round(max(0, r[1] - .05, (before + r[1]) / 2), 3), round(min(r[2] + .12, (r[2] + after) / 2), 3)]
     miss = [x for x in lines(sid) if f'{x[0]}|{x[1]}' not in cuts]
     if miss: files['all'], extra = speak(miss); cuts.update(extra); print(sid, 'ใช้เสียงในเครื่องแทน', len(miss), 'ประโยค')
     pack(sid, files, cuts)

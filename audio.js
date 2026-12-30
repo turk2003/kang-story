@@ -42,6 +42,8 @@ window.Sound = (() => {
     signal() { [0, .15, .3, .7, .85, 1].forEach((at, i) => tone(i > 2 ? 740 : 880, .13, .004, .08, { at })); hiss(3200, .08, .1, 1.3); },
     whoosh() { hiss(400, .5, .25, .7, { to: 2600 }); },
     boom() { tone(80, 1, .005, 1.5, { to: 24 }); hiss(500, .8, .004, 1.1, { type: 'lowpass', to: 90 }); },
+    groan() { [0, .5].forEach(at => { tone(96 + Math.random() * 20, .3, .18, .7, { at, type: 'sawtooth', to: 58 }); hiss(420, .22, .15, .6, { at, q: 2 }); }); },
+    rattle() { for (let i = 0; i < 10; i++) { hiss(2600 + Math.random() * 1600, .3, .002, .05, { at: i * .075 }); tone(320 + Math.random() * 160, .1, .002, .05, { at: i * .075, type: 'square' }); } },
     warm() { [262, 330, 392, 523].forEach((f, i) => tone(f, .11, .3, 2.4, { at: i * .16 })); },
     tap() { tone(520, .12, .003, .07); },
     ping() { tone(880, .16, .005, .22); tone(1170, .13, .005, .3, { at: .1 }); },

@@ -31,10 +31,16 @@ window.Engine = (() => {
   };
   const hush = () => { W.sub = null; if (!OPS.quiet) Sound.stopLine(); hooks.sub(null); };
 
+  // ค่าสถานะ (เฉพาะเรื่องที่มี story.stats): set เป็นฟังก์ชันได้ และค่าจะไม่หลุดช่วง 0..max
+  function give(o) {
+    if (typeof o === 'function') o = o(flags); const was = { ...flags };
+    for (const k in o || {}) { flags[k] = (flags[k] || 0) + o[k]; const s = story.stats && story.stats[k]; if (s) flags[k] = Math.max(0, Math.min(s.max, flags[k])); }
+    hooks.stats(story.stats, flags, was);
+  }
   function enter(id) {
     scene = story.scenes[id]; queue = scene.beats.slice(); wait = 0; mode = 'play';
     if (scene.chapter) hooks.save({ kind: 'chapter', title: scene.chapter, scene: id, flags: clone(flags) });
-    for (const k in scene.set || {}) flags[k] = (flags[k] || 0) + scene.set[k];
+    give(scene.set);
   }
   const options = ch => ch.options.filter(o => !o.if || o.if(flags));
   function ask() {
@@ -43,11 +49,12 @@ window.Engine = (() => {
     hooks.choice(q, options(q)); hooks.save({ kind: 'auto', title: q.ask, history: clone(history) });
   }
   function done() {
+    const out = !scene.ending && story.guard && story.guard(flags); if (out) return enter(out);   // เช่น หมดแรงกลางเรื่อง
     if (scene.choice) return ask();
-    if (scene.ending) { mode = 'end'; hush(); return hooks.end(scene.ending); }
+    if (scene.ending) { mode = 'end'; hush(); return hooks.end(scene.ending, flags); }
     const n = scene.next; enter(typeof n === 'function' ? n(flags) : n);
   }
-  function pick(o) { if (mode !== 'choice' || paused) return; Sound.sfx('tap'); hooks.choice(null); for (const k in o.set || {}) flags[k] = (flags[k] || 0) + o.set[k]; enter(o.to); }
+  function pick(o) { if (mode !== 'choice' || paused) return; Sound.sfx('tap'); hooks.choice(null); give(o.set); enter(o.to); }
   function skip() { if (mode === 'play' && !paused && W.sub) { wait = 0; Sound.stopLine(); } }
 
   function tick(dt) {
@@ -104,10 +111,18 @@ window.Engine = (() => {
   let last = 0;
   function frame(now) { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (!paused) { for (let n = 0; n < speed; n++) tick(dt * Math.min(1, speed - n)); Sound.tick(dt); } draw(); requestAnimationFrame(frame); }
 
-  function cover(s) { story = s; W = fresh(); mode = 'home'; paused = false; Sound.ambient({ rain: .5, drone: .25, heart: 0 }); OPS.quiet = true; s.cover.forEach(([op, ...a]) => OPS[op](...a)); OPS.quiet = false; hush(); hooks.choice(null); }
-  function play(s) { story = s; W = fresh(); flags = {}; history = []; paused = false; hooks.choice(null); hush(); enter(s.start); }
+  function cover(s) { story = s; W = fresh(); mode = 'home'; paused = false; Sound.ambient({ rain: .5, drone: .25, heart: 0 }); OPS.quiet = true; s.cover.forEach(([op, ...a]) => OPS[op](...a)); OPS.quiet = false; hush(); hooks.choice(null); hooks.stats(null); }
+  // ภาพปกนิ่งของเรื่อง วาดลง canvas ที่ส่งมา แล้วคืนฉากเดิมให้
+  function still(s, to) {
+    const keep = [W, mode]; W = fresh(); mode = 'home'; OPS.quiet = true;
+    s.cover.forEach(([op, ...a]) => op !== 'amb' && OPS[op](...a)); OPS.quiet = false;
+    for (let i = 0; i < 20; i++) tick(1 / 30);
+    canvas.width = to.width; canvas.height = to.height; cw = 540; ch = 540 * to.height / to.width; draw(); to.getContext('2d').drawImage(canvas, 0, 0);
+    [W, mode] = keep; resize();
+  }
+  function play(s) { story = s; W = fresh(); flags = { ...s.flags }; history = []; paused = false; hooks.choice(null); hush(); enter(s.start); }
   function rewind(n) {                               // คืนทั้งภาพและค่าที่จำไว้ ณ จุดเลือกนั้น
-    const h = history[n]; history = history.slice(0, n); paused = false; W = clone(h.world); flags = clone(h.flags); scene = story.scenes[h.id]; Sound.ambient(W.amb); ask();
+    const h = history[n]; history = history.slice(0, n); paused = false; W = clone(h.world); flags = clone(h.flags); scene = story.scenes[h.id]; Sound.ambient(W.amb); hooks.stats(story.stats, flags); ask();
   }
   // โหลดเซฟ: จุดเลือกล่าสุดคืนทั้งภาพ ส่วนต้นบทเริ่มเล่นใหม่จากฉากแรกของบท
   function load(s, save) {
@@ -115,6 +130,6 @@ window.Engine = (() => {
     if (save.kind === 'auto') { history = clone(save.history); rewind(history.length - 1); }
     else { flags = clone(save.flags); history = []; enter(save.scene); }
   }
-  function init(h, s) { hooks = h; cover(s); resize(); new ResizeObserver(resize).observe(canvas); requestAnimationFrame(frame); }
-  return { init, load, cover, play, pick, skip, rewind, OPS, tick, draw, pause(p) { paused = p; Sound.hush(p); }, get mode() { return mode; }, get history() { return history; }, get flags() { return flags; }, get scene() { return scene && scene.id; }, get world() { return W; } };
+  function init(h, s) { STORIES.forEach(q => { for (const k in q.scenes) q.scenes[k].id = k; }); hooks = h; cover(s); resize(); new ResizeObserver(resize).observe(canvas); requestAnimationFrame(frame); }
+  return { init, load, cover, still, play, pick, skip, rewind, OPS, tick, draw, pause(p) { paused = p; Sound.hush(p); }, get mode() { return mode; }, get history() { return history; }, get flags() { return flags; }, get scene() { return scene && scene.id; }, get world() { return W; } };
 })();

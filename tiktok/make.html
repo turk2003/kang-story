@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="th">
+<meta charset="utf-8">
+<title>ทำคลิป TikTok</title>
+<!-- เปิดผ่าน server แล้วกดปุ่มชื่อคลิป: เล่นฉากจริงจากเกม ใส่ตัวหนังสือ แล้วอัดเป็นวิดีโอ 1080x1920 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&display=swap">
+<style>body{margin:0;background:#222;color:#fff;font:600 16px Mali;display:flex;gap:16px}#view{position:fixed;left:-3000px}#out{height:100vh;aspect-ratio:9/16;background:#000}button{font:inherit;display:block;margin:12px 0;padding:12px 18px}</style>
+<canvas id="view"></canvas><canvas id="out" width="1080" height="1920"></canvas>
+<div><div id="btns"></div><p id="log"></p></div>
+<script>
+// ดักเสียงของเกมส่งเข้าวิดีโอด้วย
+let tap; const link = AudioNode.prototype.connect;
+AudioNode.prototype.connect = function (to, ...a) { if (to instanceof AudioDestinationNode) { tap ||= to.context.createMediaStreamDestination(); link.call(this, tap); } return link.call(this, to, ...a); };
+const V = document.getElementById('view'); V.style.width = 1080 / devicePixelRatio + 'px'; V.style.height = 1920 / devicePixelRatio + 'px';
+</script>
+<script src="../rig.js"></script><script src="../sets.js"></script><script src="../sets2.js"></script><script src="../sets3.js"></script><script src="../audio.js"></script><script src="../engine.js"></script>
+<script src="../stories/roi-wan.js"></script><script src="../stories/ya-perd-pratu.js"></script><script src="../stories/sawasdee-ice.js"></script><script src="../stories/khrai-kin-cake.js"></script><script src="../stories/rom-khan-diao.js"></script><script src="../stories/sai-laew.js"></script>
+<script src="../voice/ya-perd-pratu.js"></script>
+<script src="clips.js"></script>
+<script src="make.js"></script>
+</html>

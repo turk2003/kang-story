@@ -29,6 +29,7 @@ window.Rig = (() => {
     shrug:  [-4, 8, 40, 74, -40, -60, -8, 2, 9, 3, 88, 1],
     work:   [20, 14, 74, 24, 88, 14, -14, 6, 18, 16, 86, 1],
     float:  [18, -8, 60, 34, 108, 22, -30, 26, 12, 44, 130, 0],
+    zom:    [16, 14, 74, 12, 88, 4, -14, 6, 14, 16, 86, 1],
     wave:   [0, 4, -8, 12, 148, 26, -6, 2, 7, 3, 88, 1]
   };
   const FACES = ['normal', 'scared', 'sad', 'shut', 'soft', 'none', 'smile', 'stare'];
@@ -37,7 +38,9 @@ window.Rig = (() => {
     oat: { hair: 'messy', tie: '#e0392b' }, guard: { hair: 'cap', hc: '#27446b', shirt: '#4d7096' }, win: { hair: 'helmet', hc: '#e0392b', shirt: '#ee7b30' }, ceo: { hair: 'bald', shirt: '#2c3540', tie: '#d9a441', stache: 1 },
     nat: { hair: 'fringe', shirt: '#4b7fa8' }, fon: { hair: 'long', shirt: '#e8b04a', skirt: '#b5533c' },
     det: { hair: 'hat', hc: '#6b4a34', shirt: '#a3805a' }, jaew: { hair: 'bun', shirt: '#5e9a83', skirt: '#3f6f62' }, boy: { hair: 'phones', shirt: '#5c6bb0' }, prae: { hair: 'long', shirt: '#c8485a', skirt: '#3a3f4a' },
-    ice: { hair: 'cow', shirt: '#e77f3a' }, suit: { hair: 'visor', shirt: '#dfe5e2' }, clone: { hair: 'cow', shirt: '#8a8f8c' }, dog: {}, mani: {}
+    ice: { hair: 'cow', shirt: '#e77f3a' }, suit: { hair: 'visor', shirt: '#dfe5e2' }, clone: { hair: 'cow', shirt: '#8a8f8c' }, dog: {}, mani: {},
+    niw: { hair: 'fringe', shirt: '#3f8f5f' }, sri: { hair: 'bun', hc: '#4d4a4c', shirt: '#8a5a7a', skirt: '#4a3b4a' }, may: { hair: 'long', shirt: '#e4e8e4', skirt: '#4a5f78' }, too: { hair: 'cap', hc: '#5a4a3a', shirt: '#b0703a' }, beam: { hair: 'phones', shirt: '#5c6bb0' }, kid: { hair: 'bun', shirt: '#e8b04a', skirt: '#c8485a' },
+    zom: { skin: '#94a87c', dim: '#74865f', hair: 'messy', shirt: '#5a5f58' }, zomb: { skin: '#8b9c86', dim: '#6c7b68', hair: 'fringe', shirt: '#7a4a42' }, lung: { skin: '#a3ab86', dim: '#7f8768', hair: 'bald', shirt: '#cfc8a8' }
   };
   const KINDS = ['ton', 'bank', 'bed', 'ghost', ...Object.keys(LOOKS)];
   const EDGE = '#22292c';
@@ -80,6 +83,7 @@ window.Rig = (() => {
       const p = [run ? 20 : 5, run ? -6 : 0, -s * arm, run ? 78 : 16, s * arm, run ? 78 : 16,
         s * A, 6 + Math.max(0, c) * (run ? 82 : 42), -s * A, 6 + Math.max(0, -c) * (run ? 82 : 42), 88, 1];
       if (a.prop) { p[4] = 46; p[5] = 60; }
+      if ((LOOKS[a.kind] || 0).skin) { p[0] = 15 + s * 5; p[1] = 12; p[2] = 72 + s * 8; p[3] = 10; p[4] = 88 - s * 8; p[5] = 4; }
       return p;
     }
     const p = POSES[a.pose].slice(), t = a.t;
@@ -167,10 +171,10 @@ window.Rig = (() => {
     if (!a.vis || a.a < .02) return;
     if (a.kind === 'dog') return dog(c, a); if (a.kind === 'mani') return mani(c, a, talk);
     const K = LOOKS[a.kind], edge = Rig.outline;
-    const J = joints(a), g = a.kind === 'ghost', s = a.s, main = g ? DARK : a.kind === 'bed' ? DIM : BONE, w = (g ? 8 : 9) * s;
+    const J = joints(a), g = a.kind === 'ghost', s = a.s, main = g ? DARK : a.kind === 'bed' ? DIM : (K && K.skin) || BONE, dim = (K && K.dim) || DIM, w = (g ? 8 : 9) * s;
     c.save(); c.globalAlpha *= a.a;
     if (a.y >= 690 && a.p[11] > .5) { c.fillStyle = 'rgba(0,0,0,.32)'; c.beginPath(); c.ellipse(a.x, a.y + 5, 46 * s, 7, 0, 0, 7); c.fill(); }
-    const parts = [[J.aF, DIM], [J.lF, DIM], [[J.hip, J.neck], main], [J.lN, main], [J.aN, main]];
+    const parts = [[J.aF, dim], [J.lF, dim], [[J.hip, J.neck], main], [J.lN, main], [J.aN, main]];
     if (g) parts.forEach(q => ink(c, q[0], w + 4, 'rgba(236,231,216,.62)', 3));     // ขอบซีดรอบร่างดำ
     if (edge && !g) { parts.forEach(q => ink(c, q[0], w + 5, EDGE)); if (K && K.shirt) ink(c, [J.hip, J.neck], 30 * s, EDGE); }
     parts.forEach(([pts, col], i) => {

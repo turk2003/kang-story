@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ก้างเลือกได้</title>
-<meta name="claude:search" content="เว็บเรื่องสั้นแอนิเมชันตัวก้าง (stickman) แบบเลือกทางเดินเรื่องเองได้ มีเสียงพากย์ไทย จุดเซฟ และฉากจบให้สะสม รวม 5 เรื่อง: อย่าเปิดประตู (ผี), สวัสดีค่ะ ไอซ์ (ไซไฟเรื่องยาว), ใครกินเค้กบอส (สืบสวนฮาๆ), ร่มคันเดียว (โรแมนติก), สายแล้วโว้ย (ตลก) แนว interactive fiction, visual novel">
+<meta name="claude:search" content="เว็บเรื่องสั้นแอนิเมชันตัวก้าง (stickman) แบบเลือกทางเดินเรื่องเองได้ มีเสียงพากย์ไทย จุดเซฟ และฉากจบให้สะสม รวม 6 เรื่อง: ร้อยวันหอท้ายซอย (ซอมบี้เอาตัวรอด เล่นต่อเนื่องเป็นวัน), อย่าเปิดประตู (ผี), สวัสดีค่ะ ไอซ์ (ไซไฟเรื่องยาว), ใครกินเค้กบอส (สืบสวนฮาๆ), ร่มคันเดียว (โรแมนติก), สายแล้วโว้ย (ตลก) แนว interactive fiction, visual novel">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap">
@@ -11,20 +11,24 @@
 </head>
 <body class="home">
 <main>
+  <p class="site">ก้างเลือกได้</p>
   <section id="intro">
-    <p class="site">ก้างเลือกได้</p>
     <h1 id="title"></h1>
     <p id="genre"></p>
     <p id="blurb"></p>
-    <div class="row"><button id="cont" class="main" hidden>เล่นต่อ</button><button id="play" class="main">เริ่มเรื่อง</button><button id="openSaves" hidden>จุดเซฟ</button><button id="openEnds"></button></div>
+    <div class="row"><button id="cont" class="main go" hidden>เล่นต่อ</button><button id="play" class="main go">เล่นเลย</button><button id="openSaves" hidden>จุดเซฟ</button><button id="openEnds"></button></div>
     <p id="note"></p>
-    <nav id="shelf" aria-label="เรื่องทั้งหมด" hidden></nav>
+  </section>
+  <section id="all">
+    <h2>เลือกเรื่องที่อยากเล่น</h2>
+    <nav id="shelf" aria-label="เรื่องทั้งหมด"></nav>
   </section>
   <div id="stage">
     <canvas id="view" role="img" aria-label="ภาพแอนิเมชันตัวก้าง"></canvas>
     <button id="menuBtn" aria-label="หยุดและเปิดเมนู"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
     <div id="sub" aria-live="polite"></div>
     <div id="choice" hidden><div id="bar"><i></i></div><p id="ask"></p><div id="opts"></div></div>
+    <div id="stats" aria-label="ค่าสถานะ" hidden></div>
     <div id="toast" role="status"></div>
     <div id="sheet" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
   </div>
@@ -32,9 +36,11 @@
 <script src="rig.js"></script>
 <script src="sets.js"></script>
 <script src="sets2.js"></script>
+<script src="sets3.js"></script>
 <script src="audio.js"></script>
 <script src="engine.js"></script>
 <!-- เพิ่มเรื่องใหม่: วางไฟล์ใน stories/ แล้วเพิ่มบรรทัดตรงนี้ -->
+<script src="stories/roi-wan.js"></script>
 <script src="stories/ya-perd-pratu.js"></script>
 <script src="stories/sawasdee-ice.js"></script>
 <script src="stories/khrai-kin-cake.js"></script>

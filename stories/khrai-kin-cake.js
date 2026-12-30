@@ -30,8 +30,8 @@
   };
   for (const k in scenes) scenes[k].id = k;
   return {
-    id: 'khrai-kin-cake', genre: 'สืบสวนฮาๆ', title: 'ใครกินเค้กบอส', blurb: 'เค้กวันเกิดบอสหายจากตู้เย็น สารวัตรก้าง (ฝ่ายบัญชี) มีเวลาสืบแค่สามเบาะแส', note: 'เล่นรอบละราว 2 นาที เลือกเบาะแสไม่ซ้ำกันได้หลายแบบ',
-    cast: { narr: { name: '', rate: .92 }, det: { name: 'สารวัตรก้าง', col: '#f0c98c', voice: 150, rate: .74 }, ceo: { name: 'บอส', col: '#f0d28c', voice: 110, rate: .65 }, jaew: { name: 'ป้าแจ๋ว', col: '#a8e0c4', voice: 260, rate: .94 }, boy: { name: 'บอย', col: '#b8c2ff', voice: 220, rate: .86, wpm: 210 }, prae: { name: 'แพร', col: '#ffb0b8', voice: 330, rate: 1.1 } },
+    id: 'khrai-kin-cake', genre: 'สืบสวนฮาๆ', title: 'ใครกินเค้กบอส', blurb: 'เค้กวันเกิดบอสหายจากตู้เย็น สารวัตรก้าง (ฝ่ายบัญชี) มีเวลาสืบแค่สามเบาะแส', time: '2 นาที', note: 'เลือกเบาะแสไม่ซ้ำกันได้หลายแบบ',
+    cast: { narr: { name: '' }, det: { name: 'สารวัตรก้าง', col: '#f0c98c', voice: 150 }, ceo: { name: 'บอส', col: '#f0d28c', voice: 110 }, jaew: { name: 'ป้าแจ๋ว', col: '#a8e0c4', voice: 260 }, boy: { name: 'บอย', col: '#b8c2ff', voice: 220, wpm: 210 }, prae: { name: 'แพร', col: '#ffb0b8', voice: 330 } },
     cover: [['set', 'office', { fridge: 1, open: 1 }], ['put', 'det', { x: 375, pose: 'think', face: 'normal' }], ['cut', 445, 545, 1.55]], start: 'intro', scenes,
     endings: { boss: { name: 'คนร้ายละเมอ', line: 'ปิดคดีด้วยเค้กก้อนใหม่ แบ่งกันคนละชิ้น', hint: 'หาเบาะแสที่ชี้ไปห้องเดียวกัน แล้วพูดออกมาดังๆ' }, deal: { name: 'เค้กปิดปาก', line: 'ความจริงมีราคา ประมาณสองร้อยเก้าสิบบาท', hint: 'รู้ความจริงแล้ว แต่ไม่ต้องบอกทุกคนก็ได้' }, goat: { name: 'จับแพะ', line: 'ตีสามเจ็ดนาที ตู้เย็นเปิดอีกครั้ง', hint: 'ชี้ผิดคน' }, cream: { name: 'หลักฐานคาปาก', line: 'สารวัตรที่ดีไม่ควรหิวตอนทำคดี', hint: 'เค้กน่ากินมากเลยนะ' } }
   };

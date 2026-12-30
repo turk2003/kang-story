@@ -137,7 +137,7 @@
 
   return {
     id: 'ya-perd-pratu', genre: 'สยองขวัญหักมุม', title: 'อย่าเปิดประตู', blurb: 'ไฟดับตอนตีสองสิบสาม เพื่อนมาเคาะห้อง ทั้งที่มันนอนอยู่บนเตียงข้างๆ นายจะเชื่อใคร',
-    note: 'เล่นรอบละราว 3 นาที มีภาพกะพริบและเสียงดังฉับพลัน',
+    time: '3 นาที', note: 'มีภาพกะพริบและเสียงดังฉับพลัน',
     cast: {
       narr: { name: '' }, ton: { name: 'ต้น', col: '#ece7d8', voice: 230 }, door: { name: 'เสียงหน้าประตู', col: '#f0b48c', voice: 165, fx: 'door' }, bank: { name: 'แบงค์', col: '#f0b48c', voice: 165 },
       bed: { name: 'แบงค์บนเตียง', col: '#9fc2c4', voice: 118 }, ghost: { name: '?', col: '#ff7a68', voice: 72, fx: 'ghost', rate: .95 }, both: { name: 'สองเสียงพร้อมกัน', col: '#ff7a68', voice: 95, fx: 'both' }
